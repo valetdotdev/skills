@@ -1,15 +1,18 @@
 # Repository Guidelines
 
-## The plugin is retired
+## What this plugin holds
 
-Valet works through its MCP server, which people add with
-`claude mcp add` or `codex mcp add`. This directory holds the plugin's
-last release so installed copies stop carrying stale guidance: four
-manifests and a `valet` skill that tells the person to add the server
-and remove the plugin. Removing `valet-skills/` and its mirror workflow
-is a follow-up, once installs have moved.
+One skill, `skills/valet/SKILL.md`, and the four manifests that publish
+it to Claude Code and Codex. The skill orients a coding agent on Valet
+and points it at the CLI's help (`valet topics`, `valet help`) and the
+MCP server's tool descriptions. It holds no command or tool reference:
+those surfaces are current, and a copy here would drift. Write a fact
+into a `valet topics` guide or a tool description, not into the skill.
 
-Do not add content back. `make lint-valet-skills` fails when the plugin:
+`make lint-valet-skills` checks every `valet ...` command and flag the
+skill names against `valet-cli/reference/commands.json`, and every MCP
+tool name against `valet-api/reference/mcp-tools.json`. It also fails
+when the plugin:
 
 - carries a hook, at `hooks/hooks.json` or named in
   `.claude-plugin/plugin.json`. A hook runs on events the user did not
@@ -17,6 +20,10 @@ Do not add content back. `make lint-valet-skills` fails when the plugin:
 - declares an MCP server in `mcp.json` or `.mcp.json`. A bundled server
   would sit beside the one the person added by hand, putting two copies
   of the same tools in front of the model.
+
+The skill describes the organization's `governance` skill as
+information: where requirements live and when to read them. It never
+tells the model to obey another skill or that one wins over this one.
 
 ## CRITICAL: Bump the version with every content change
 

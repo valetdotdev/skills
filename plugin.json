@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "valet",
-  "version": "0.14.0",
-  "description": "Retired. Valet now works through its MCP server at https://api.valet.dev/mcp; add it to your client and remove this plugin.",
+  "version": "0.15.0",
+  "description": "Valet's skill for coding agents: what Valet is, and how to learn its CLI and MCP server. It declares no MCP server; add https://api.valet.dev/mcp to your client separately.",
   "author": {
     "name": "Valet",
     "email": "support@valet.dev",
@@ -15,8 +15,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Valet",
-        "shortDescription": "Retired: use Valet's MCP server instead",
-        "longDescription": "Retired. Valet now works through its MCP server at https://api.valet.dev/mcp; add it to your client and remove this plugin.",
+        "shortDescription": "Learn and use Valet's CLI and MCP server",
+        "longDescription": "Valet's skill for coding agents: what Valet is, and how to learn its CLI and MCP server. It declares no MCP server; add https://api.valet.dev/mcp to your client separately.",
         "developerName": "Valet",
         "category": "Productivity",
         "capabilities": [

@@ -1,6 +1,6 @@
 {
   "name": "valet",
-  "description": "Retired. Valet now works through its MCP server at https://api.valet.dev/mcp; add it to your client and remove this plugin.",
+  "description": "Valet's skill for coding agents: what Valet is, and how to learn its CLI and MCP server. It declares no MCP server; add https://api.valet.dev/mcp to your client separately.",
   "owner": {
     "name": "Valet",
     "email": "support@valet.dev",
@@ -10,9 +10,9 @@
     {
       "name": "valet",
       "displayName": "Valet",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "source": "./",
-      "description": "Retired. Valet now works through its MCP server at https://api.valet.dev/mcp; add it to your client and remove this plugin.",
+      "description": "Valet's skill for coding agents: what Valet is, and how to learn its CLI and MCP server. It declares no MCP server; add https://api.valet.dev/mcp to your client separately.",
       "homepage": "https://valet.dev",
       "repository": "https://github.com/valetdotdev/skills",
       "license": "MIT",

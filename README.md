@@ -1,57 +1,71 @@
 # Valet Skills
 
-The retired [Valet](https://valet.dev) plugin for Claude Code and Codex.
+The [Valet](https://valet.dev) skill for Claude Code, Codex, and other
+coding agents. It says what Valet is and how to learn its CLI and MCP
+server from the tools themselves.
 
 > **This repository is a generated mirror.** The source of truth lives in Valet's `ark` monorepo under `valet-skills/`, and changes are synced here automatically on merge. Please don't open PRs against this repo — reach us at [support@valet.dev](mailto:support@valet.dev).
 
-## Retired
+## The skill
 
-Valet works through its MCP server, which carries its own tools and
-guidance. This plugin's last release holds only a `valet` skill that
-says so, so installed copies stop carrying stale instructions. It
-declares no MCP server and carries no hook.
+One skill, `valet`, in `skills/valet/SKILL.md`. It covers:
 
-## Add Valet's MCP server
+- what Valet is: sites, apps, agents, and skills, and what they use;
+- what to check before acting on either surface;
+- how to learn the CLI from `valet topics` and `valet help`;
+- what the MCP tool list does not show, such as the order of work and
+  how a person enters a secret.
 
-Claude Code:
+It holds no command or tool reference. The CLI's help and the MCP
+server's tool descriptions are current; the skill points to them.
+
+## Install
+
+The skill works with the `valet` CLI, Valet's MCP server, or both. It
+declares no MCP server. Add the server to your client yourself:
 
 ```
 claude mcp add --transport http valet https://api.valet.dev/mcp
 ```
 
-Codex:
-
-```
-codex mcp add valet --url https://api.valet.dev/mcp
-codex mcp login valet
-```
-
-claude.ai, Claude Desktop, ChatGPT, and other clients: add
-`https://api.valet.dev/mcp` as a custom connector. The server registers
-the client itself, so there is no client ID or secret to create.
-
-## Remove the plugin
+### As a plugin
 
 Claude Code:
 
 ```
-claude plugin uninstall valet@valet
-claude plugin marketplace remove valet
+/plugin marketplace add valetdotdev/skills
+/plugin install valet@valet
 ```
 
-Codex:
+Codex reads `.agents/plugins/marketplace.json`:
 
 ```
-codex plugin remove valet@valet
-codex plugin marketplace remove valet
+codex plugin marketplace add valetdotdev/skills
+codex plugin add valet@valet
 ```
 
-A copy installed with `npx skills add` lives in `~/.agents/skills/valet/`
-or `~/.claude/skills/valet/`; delete that directory.
+### As a skill only
+
+Any agent that reads [`npx skills`](https://github.com/vercel-labs/skills):
+
+```
+npx skills add valetdotdev/skills --skill valet -g
+```
+
+Pick the plugin or the skill, not both: Codex loads skills from
+`~/.agents/skills/` and from installed plugins, so both put two copies
+of the skill in front of the model.
+
+## Update
+
+- Claude Code: `/plugin marketplace update valet`
+- Codex: `codex plugin marketplace upgrade valet`
+- Skill only: run the `npx skills add` command again.
 
 ## Docs
 
-[valet.dev/docs/mcp](https://www.valet.dev/docs/mcp)
+- [CLI reference](https://www.valet.dev/docs/cli)
+- [MCP server](https://www.valet.dev/docs/mcp)
 
 ## Support
 
