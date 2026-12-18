@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "valet",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Valet's skill for coding agents: what Valet is, and how to learn its CLI and MCP server. It declares no MCP server; add https://api.valet.dev/mcp to your client separately.",
   "author": {
     "name": "Valet",
