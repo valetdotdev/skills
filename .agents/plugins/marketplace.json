@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "valet",
-      "version": "0.15.1",
+      "version": "0.15.2",
       "source": "./",
       "description": "Valet's skill for coding agents: what Valet is, and how to learn its CLI and MCP server. It declares no MCP server; add https://api.valet.dev/mcp to your client separately.",
       "policy": {

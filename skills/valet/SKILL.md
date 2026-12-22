@@ -26,7 +26,8 @@ make there is a **service** that belongs to an **organization**:
 Services draw on a few shared pieces. A **connector** links a service
 to another tool, such as a CRM, and holds the credential. A **channel**
 brings work to an agent or app: a webhook, a schedule, Slack, email,
-or Telegram. A **resource**, such as a database or file storage, gives an app state.
+or Telegram. A **resource**, such as a database, Redis for caches and job queues, or
+file storage, gives an app state.
 **Environment variables** carry settings and secrets. Every publish
 becomes a **release**, and an organization's **release policies** can
 refuse one.
